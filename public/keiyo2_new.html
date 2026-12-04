@@ -2,21 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>新規登録</title>
+    <title>削除</title>
 </head>
 <body>
     <form action="/keiyo2" method="POST">
+        <input type="hidden" name="_method" value="DELETE">
         <input type="text" name="code" required>
         <label for="code">code:</label><br>
-        <input type="text" name="name" required>
-        <label for="name">name:</label><br>
-        <input type="text" name="change">
-        <label for="change">change:</label><br>
-        <input type="text" name="passengers" required>
-        <label for="passengers">passengers:</label><br>
-        <input type="text" name="distance" required>
-        <label for="distance">distance:</label><br>
-        <input type="submit" values="登録">
+        <input type="submit" value="削除">
     </form>
 </body>
 </html>
