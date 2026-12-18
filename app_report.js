@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -5,89 +6,90 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
-//データid,県名,地方名,観光地,距離,時間
-let station2 = [
-  { id:1, name:"秋田", region:"東北", sightsee:"", distance: , time: },
-  { id:2, name:"山形", region:"東北", sightsee:"", distance: , time:  },
-  { id:3, name:"新潟", region:"東北", sightsee:"", distance: , time: },
-  { id:4, name:"群馬", region:"東北", sightsee:"", distance: , time: },
-  { id:5, name:"東京", region:"東北", sightsee:"", distance: , time: },
-  { id:6, name:"神奈川", region:"東北", sightsee:"", distance: , time: },
-  { id:7, name:"千葉", region:"東北", sightsee:"", distance: , time: },
-  { id:8, name:"埼玉", region:"東北", sightsee:"", distance: , time: },
-  { id:9, name:"富山", region:"東北", sightsee:"", distance: , time: },
-  { id:10, name:"京都", region:"東北", sightsee:"", distance: , time: },
-  { id:11, name:"大阪", region:"東北", sightsee:"", distance: , time: },
-  { id:12, name:"奈良", region:"東北", sightsee:"", distance: , time: },
-  { id:13, name:"山口", region:"東北", sightsee:"", distance: , time: },
-  { id:14, name:"福岡", region:"東北", sightsee:"", distance: , time: },
-  { id:15, name:"熊本", region:"東北", sightsee:"", distance: , time: },
-  { id:16, name:"長崎", region:"東北", sightsee:"", distance: , time: },
+//データ:id,県名,地方名,観光地,距離,時間
+let prefecture = [
+  { id:1, name:"秋田", region:"東北", sightsee:"ナマハゲ資料館", distance:450 , time:3.0 },
+  { id:2, name:"山形", region:"東北", sightsee:"加茂水族館", distance:290 , time:2.4  },
+  { id:3, name:"新潟", region:"甲信越", sightsee:"湯沢", distance:255 , time:1.5 },
+  { id:4, name:"群馬", region:"関東", sightsee:"草津温泉", distance:98 , time:1.5 },
+  { id:5, name:"東京", region:"関東", sightsee:"浅草", distance:0 , time:0 },
+  { id:6, name:"神奈川", region:"関東", sightsee:"みなとみらい", distance:29 , time:0.5 },
+  { id:7, name:"千葉", region:"関東", sightsee:"ディズニー", distance:39 , time:0.5 },
+  { id:8, name:"埼玉", region:"関東", sightsee:"イオンレイクタウン", distance:24 , time:0.5 },
+  { id:9, name:"富山", region:"北陸", sightsee:"藤子・F・不二雄ふるさとギャラリー", distance:250 , time:2.1 },
+  { id:10, name:"京都", region:"関西", sightsee:"清水寺", distance:365 , time:2.2 },
+  { id:11, name:"大阪", region:"関西", sightsee:"道頓堀", distance:400 , time:2.5 },
+  { id:12, name:"奈良", region:"関西", sightsee:"鹿公園", distance:370 , time:2.8 },
+  { id:13, name:"山口", region:"中国", sightsee:"関門トンネル", distance:770 , time:3.5 },
+  { id:14, name:"福岡", region:"九州", sightsee:"門司港", distance:885 , time:3.0 },
+  { id:15, name:"熊本", region:"九州", sightsee:"熊本城", distance:890 , time:3.5 },
+  { id:16, name:"長崎", region:"九州", sightsee:"ハウステンボス", distance:960 , time:3.5 },
+  { id:17, name:"沖縄", region:"沖縄", sightsee:"国際通り", distance:1550 , time:4.0 },
 ];
 
-//一覧
-app.get("/keiyo2", (req, res) => {
+//一覧表示
+app.get("/prefecture", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  res.render('keiyo2', {data: station2} );
+  res.render('prefecture', {data: prefecture} );
 });
 
-// Create
-app.get("/keiyo2/create", (req, res) => {
-  res.redirect('/public/keiyo2_new.html');
+//新規登録フォーム表示
+app.get("/prefecture/create", (req, res) => {
+  res.redirect('/public/prefecture_new.html');
 });
 
 
-// Read
-app.get("/keiyo2/:number", (req, res) => {
+//詳細表示
+app.get("/prefecture/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {id: number,data: detail} );
+  res.render('prefecture_detail', {id: number,data: detail} );
 });
 
 // Delete
-app.get("/keiyo2/delete/:number", (req, res) => {
+app.get("/prefecture/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_delete', {id: number, data: detail} );
+  res.render('prefecture_delete', {id: number, data: detail} );
 });
 
-// Create
-app.post("/keiyo2", (req, res) => {
+//新規登録
+app.post("/prefecture", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const id = station2.length + 1;
-  const code = req.body.code;
+  const id = prefecture.length + 1;
   const name = req.body.name;
-  const change = req.body.change;
-  const passengers = req.body.passengers;
+  const region = req.body.region;
+  const sightsee = req.body.sightsee;
   const distance = req.body.distance;
-  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
-  console.log( station2 );
-  res.render('keiyo2', {data: station2} );
+  const time = req.body.time;
+  prefecture.push( { id:id, name:name, region:region, sightsee:sightsee, distance:distance , time:time } );
+  console.log(  );
+  res.render('prefecture', {data:prefecture } );
 });
 
-// Edit
-app.get("/keiyo2/edit/:number", (req, res) => {
+//編集フォーム表示
+app.get("/prefecture/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_edit', {id: number, data: detail} );
+  res.render('prefecture_edit', {id: number, data: detail} );
 });
 
 // Update
-app.post("/keiyo2/update/:number", (req, res) => {
+app.post("/prefecture/update/:number", (req, res) => {
   // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  station2[req.params.number].code = req.body.code;
-  station2[req.params.number].name = req.body.name;
-  station2[req.params.number].change = req.body.change;
-  station2[req.params.number].passengers = req.body.passengers;
-  station2[req.params.number].distance = req.body.distance;
-  console.log( station2 );
-  res.redirect('/keiyo2' );
+  prefecture[req.params.number].name = req.body.name;
+  prefecture[req.params.number].region = req.body.region;
+  prefecture[req.params.number].sightsee = req.body.sightsee;
+  prefecture[req.params.number].distance = req.body.distance;
+  prefecture[req.params.number].time = req.body.time;
+  console.log( prefecture );
+  res.redirect('/prefecture' );
 });
 
 // Delete
@@ -98,19 +100,5 @@ app.post("/keiyo2/sakuzyo/:number", (req, res) => {
   }
   console.log(station2);
   res.redirect('/keiyo2');
-});
-
-app.get("/hello1", (req, res) => {
-  const message1 = "Hello world";
-  const message2 = "Bon jour";
-  res.render('show', { greet1:message1, greet2:message2});
-});
-
-app.get("/hello2", (req, res) => {
-  res.render('show', { greet1:"Hello world", greet2:"Bon jour"});
-});
-
-app.get("/icon", (req, res) => {
-  res.render('icon', { filename:"./public/Apple_logo_black.svg", alt:"Apple Logo"});
 });
 
