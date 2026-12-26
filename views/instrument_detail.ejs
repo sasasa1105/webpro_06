@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>楽器名</td><td><%= data.name %></td></tr>
+      <tr><td>属</td><td><%= data.family %></td></tr>
+      <tr><td>音域</td><td><%= data.range %></td></tr>
+      <tr><td>調性</td><td><%= data.key %></td></tr>
+      <tr><td>代表曲</td><td><%= data.piece %></td></tr>
+  </table>
+  <a href="/instrument/edit/<%= id %>">編集</a>
+  <a href="/instrument/delete/<%= id %>">削除</a>
+  <a href="/instrument">楽器一覧に戻る</a>
+</body>
+</html>
