@@ -196,4 +196,93 @@ app.post("/anime/sakuzyo/:number", (req, res) => {
 
 
 
+//データ:id,楽器名,属,音域,調性,代表曲
+let instrument = [
+  { id: 1, name: "フルート", family: "木管", range: "C4 ～ C7", key: "C", piece: "『アルルの女』より「メヌエット」" },
+  { id: 2, name: "オーボエ", family: "木管", range: "B♭3 〜 A6", key: "C", piece: "白鳥の湖" },
+  { id: 3, name: "B♭クラリネット", family: "木管", range: "D3 〜 B♭6", key: "B♭", piece: "クラリネットを壊しちゃった" },
+  { id: 4, name: "アルトサックス", family: "木管", range: "D♭3〜A♭5", key: "E♭", piece: "ガラスの香り" },
+  { id: 5, name: "トランペット", family: "金管", range: "E3〜B♭5", key: "B♭", piece: "トランペットふきの休日" },
+  { id: 6, name: "トロンボーン", family: "金管", range: "E2〜C5", key: "B♭", piece: "トロンボーン協奏曲 変ロ長調" },
+  { id: 7, name: "ホルン", family: "金管", range: "B1〜F5", key: "F", piece: "ホルン協奏曲" },
+  { id: 8, name: "ユーフォニアム", family: "金管", range: "E2〜G4", key: "B♭", piece: "ファンタジー" },
+  { id: 9, name: "チューバ", family: "金管", range: "F1〜C4", key: "B♭", piece: "組曲『展覧会の絵』より「ビドロ」" },
+  { id: 10, name: "マリンバ", family: "打楽器", range: "A2〜C7", key: "C", piece: "雅〜3人のマリンバ奏者のための" },
+];
+
+//一覧表示
+app.get("/instrument", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('instrument', { data: instrument });
+});
+
+//新規登録フォーム表示
+app.get("/instrument/create", (req, res) => {
+  res.redirect('/public/instrument_new.html');
+});
+
+//詳細表示
+app.get("/instrument/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = instrument[number];
+  res.render('instrument_detail', { id: number, data: detail });
+});
+
+// Delete
+app.get("/instrument/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = instrument[number];
+  res.render('instrument_delete', { id: number, data: detail });
+});
+
+//新規登録
+app.post("/instrument", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = instrument.length + 1;
+  const name = req.body.name;
+  const family = req.body.family;
+  const range = req.body.range;
+  const key = req.body.key;
+  const piece = req.body.piece;
+  instrument.push({ id: id, name: name, family: family, range: range, key: key, piece: piece });
+  console.log(instrument);
+  res.render('instrument', { data: instrument });
+});
+
+//編集フォーム表示
+app.get("/instrument/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = instrument[number];
+  res.render('instrument_edit', { id: number, data: detail });
+});
+
+// Update
+app.post("/instrument/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  instrument[req.params.number].name = req.body.name;
+  instrument[req.params.number].family = req.body.family;
+  instrument[req.params.number].range = req.body.range;
+  instrument[req.params.number].key = req.body.key;
+  instrument[req.params.number].piece = req.body.piece;
+  console.log(instrument);
+  res.redirect('/instrument');
+});
+
+// Delete
+app.post("/instrument/sakuzyo/:number", (req, res) => {
+  const num = Number(req.params.number);
+  if (!Number.isNaN(num) && num >= 0 && num < instrument.length) {
+    instrument.splice(num, 1);
+  }
+  console.log(instrument);
+  res.redirect('/instrument');
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
