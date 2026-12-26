@@ -107,7 +107,16 @@ app.post("/prefecture/sakuzyo/:number", (req, res) => {
 
 //データ:id,作品名,原作,ジャンル,シーズン数,制作会社
 let anime = [
-  { id: 1, name: "", origin: "", genre: "", season: 1, company: "" },
+  { id: 1, name: "文豪ストレイドックス", origin: "漫画「文豪ストレイドックス」原作：朝霧カフカ，作画：春河35", genre: "バトルアクション", season: 5, company: "BONES" },
+  { id: 2, name: "推しの子", origin: "漫画「推しの子」原作：赤坂アカ，作画：横槍メンゴ", genre: "転生・サスペンス", season: 3, company: "動画工房" },
+  { id: 3, name: "葬送のフリーレン", origin: "漫画「葬送のフリーレン」原作：山田鐘人，作画：アベツカサ", genre: "ファンタジー", season: 2, company: "マッドハウス" },
+  { id: 4, name: "薬屋のひとりごと", origin: "小説「薬屋のひとりごと」著者：日向夏", genre: "謎解きミステリー", season: 3, company: "TOHO animation STUDIO、OLM" },
+  { id: 5, name: "先輩はおとこのこ", origin: "漫画「先輩はおとこのこ」著者：ぽむ", genre: "学園，恋愛", season: 1, company: "project No.9" },
+  { id: 6, name: "ゆるキャン△", origin: "漫画「ゆるキャン△」著者：あfろ", genre: "キャンプ，旅行", season: 3, company: "C-Station，エイトビット" },
+  { id: 7, name: "ハイキュー", origin: "漫画「ハイキュー」著者：古舘春一", genre: "スポーツ", season: 4, company: "プロダクションI.G" },
+  { id: 8, name: "メダリスト", origin: "漫画「メダリスト」著者：つるまいかだ", genre: "スポーツ", season: 2, company: "ENGI" },
+  { id: 9, name: "かくしごと", origin: "漫画「かくしごと」著者：久米田康治", genre: "ハートフルコメディ", season: 1, company: "亜細亜堂" },
+  { id: 10, name: "殺戮の天使", origin: "ゲーム「殺戮の天使」作者：真田まこと", genre: "サイコホラー", season: 1, company: "J.C.STAFF" },
 ];
 
 //一覧表示
