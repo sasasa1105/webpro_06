@@ -43,7 +43,7 @@ app.get("/prefecture/create", (req, res) => {
 app.get("/prefecture/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = station2[ number ];
+  const detail = prefecture[ number ];
   res.render('prefecture_detail', {id: number,data: detail} );
 });
 
@@ -53,7 +53,7 @@ app.get("/prefecture/delete/:number", (req, res) => {
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = station2[ number ];
+  const detail = prefecture[ number ];
   res.render('prefecture_delete', {id: number, data: detail} );
 });
 
@@ -75,7 +75,7 @@ app.post("/prefecture", (req, res) => {
 app.get("/prefecture/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = station2[ number ];
+  const detail = prefecture[ number ];
   res.render('prefecture_edit', {id: number, data: detail} );
 });
 
@@ -93,12 +93,13 @@ app.post("/prefecture/update/:number", (req, res) => {
 });
 
 // Delete
-app.post("/keiyo2/sakuzyo/:number", (req, res) => {
+app.post("/prefecture/sakuzyo/:number", (req, res) => {
   const num = Number(req.params.number);
-  if (!Number.isNaN(num) && num >= 0 && num < station2.length) {
-    station2.splice(num, 1);
+  if (!Number.isNaN(num) && num >= 0 && num < prefecture.length) {
+    prefecture.splice(num, 1);
   }
-  console.log(station2);
-  res.redirect('/keiyo2');
+  console.log(prefecture);
+  res.redirect('/prefecture');
 });
 
+app.listen(8080, () => console.log("Example app listening on port 8080!"));

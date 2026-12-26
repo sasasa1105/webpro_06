@@ -2,14 +2,21 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>削除</title>
+    <title>新規登録</title>
 </head>
 <body>
     <form action="/prefecture" method="POST">
-        <input type="hidden" name="_method" value="DELETE">
-        <input type="text" name="code" required>
-        <label for="code">code:</label><br>
-        <input type="submit" value="削除">
+        <label for="name">県名:</label>
+        <input type="text" name="name" required><br>
+        <label for="region">地方名:</label>
+        <input type="text" name="region" required><br>
+        <label for="sightsee">観光地:</label>
+        <input type="text" name="sightsee" required><br>
+        <label for="distance">距離:</label>
+        <input type="text" name="distance" required><br>
+        <label for="time">時間:</label>
+        <input type="text" name="time" required><br>
+        <input type="submit" values="登録">
     </form>
 </body>
 </html>
