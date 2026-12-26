@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/instrument" method="POST">
+        <label for="name">楽器名:</label>
+        <input type="text" name="name" required><br>
+        <label for="family">属:</label>
+        <input type="text" name="family" required><br>
+        <label for="range">音域:</label>
+        <input type="text" name="range" required><br>
+        <label for="key">調性:</label>
+        <input type="text" name="key" required><br>
+        <label for="piece">代表曲:</label>
+        <input type="text" name="piece" required><br>
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>
