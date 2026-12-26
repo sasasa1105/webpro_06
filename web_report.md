@@ -5,25 +5,17 @@ entry:/
 
 entry-->ken:行ったことある県一覧
 entry-->anime:おすすめアニメ一覧
-entry-->gakki:吹奏楽の楽器木管or金管or打楽器
+entry-->gakki:吹奏楽の楽器一覧
 ken:/
 anime:/
 gakki:/
 
 ken-->info:県の情報
 anime-->ani:アニメの情報
-gakki-->moku:木管楽器名一覧
-gakki-->kin:金管楽器名一覧
-gakki-->da:打楽器名一覧
+gakki-->moku:楽器の情報
 info:/
 ani:/
 moku:/
-kin:/
-da:/
-
-moku-->/:木管楽器の情報
-kin-->/:金管楽器の情報
-da-->/:打楽器の情報
 
 ```
 
