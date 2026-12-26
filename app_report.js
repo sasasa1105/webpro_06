@@ -102,4 +102,89 @@ app.post("/prefecture/sakuzyo/:number", (req, res) => {
   res.redirect('/prefecture');
 });
 
+
+
+
+//データ:id,作品名,原作,ジャンル,シーズン数,制作会社
+let anime = [
+  { id: 1, name: "", origin: "", genre: "", season: 1, company: "" },
+];
+
+//一覧表示
+app.get("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('anime', { data: anime });
+});
+
+//新規登録フォーム表示
+app.get("/anime/create", (req, res) => {
+  res.redirect('/public/anime_new.html');
+});
+
+//詳細表示
+app.get("/anime/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = anime[number];
+  res.render('anime_detail', { id: number, data: detail });
+});
+
+// Delete
+app.get("/anime/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = anime[number];
+  res.render('anime_delete', { id: number, data: detail });
+});
+
+//新規登録
+app.post("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = anime.length + 1;
+  const name = req.body.name;
+  const origin = req.body.origin;
+  const genre = req.body.genre;
+  const season = req.body.season;
+  const company = req.body.company;
+  anime.push({ id: id, name: name, origin: origin, genre: genre, season: season, company: company });
+  console.log(anime);
+  res.render('anime', { data: anime });
+});
+
+//編集フォーム表示
+app.get("/anime/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = anime[number];
+  res.render('anime_edit', { id: number, data: detail });
+});
+
+// Update
+app.post("/anime/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  anime[req.params.number].name = req.body.name;
+  anime[req.params.number].origin = req.body.origin;
+  anime[req.params.number].genre = req.body.genre;
+  anime[req.params.number].season = req.body.season;
+  anime[req.params.number].company = req.body.company;
+  console.log(anime);
+  res.redirect('/anime');
+});
+
+// Delete
+app.post("/anime/sakuzyo/:number", (req, res) => {
+  const num = Number(req.params.number);
+  if (!Number.isNaN(num) && num >= 0 && num < anime.length) {
+    anime.splice(num, 1);
+  }
+  console.log(anime);
+  res.redirect('/anime');
+});
+
+
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

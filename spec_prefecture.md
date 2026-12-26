@@ -62,9 +62,9 @@ delete-->entry:一覧に戻る
 -|-|-
 GET /prefecture | なし | 保持しているすべての都道府県データを取得し，一覧画面（`views/prefecture.ejs`）を描画して返す．
 GET /prefecture/create | なし | 新規登録用の静的HTML（`/public/prefecture_new.html`）へリダイレクトする．
-POST /prefecture | フォームデータ（`name`, `region`, `sightsee`, `distance`, `time`） | 新しい `id`（現在の配列長 + 1）を採番して配列 `prefecture` に追加し、一覧画面（`views/prefecture.ejs`）を描画して返す．
+POST /prefecture | フォームデータ（`name`, `region`, `sightsee`, `distance`, `time`） | 新しい `id`（現在の配列長 + 1）を採番して配列 `prefecture` に追加し，一覧画面（`views/prefecture.ejs`）を描画して返す．
 GET /prefecture/:number | URLパラメータ `number` | 該当する県のデータを取得し，詳細画面（`views/prefecture_detail.ejs`）を描画して返す．
 GET /prefecture/edit/:number | URLパラメータ `number` | 該当する県のデータを取得し，編集画面（`views/prefecture_edit.ejs`）を描画して返す．
-POST /prefecture/update/:number | URLパラメータ `number`、フォームデータ（`name`, `region`, `sightsee`, `distance`,`time`） | 配列の該当要素を新しい入力データで上書き更新し，`/prefecture` へリダイレクトする．
+POST /prefecture/update/:number | URLパラメータ `number`，フォームデータ（`name`, `region`, `sightsee`, `distance`,`time`） | 配列の該当要素を新しい入力データで上書き更新し，`/prefecture` へリダイレクトする．
 GET /prefecture/delete/:number | URLパラメータ `number` | 該当する県のデータを取得し，削除確認画面（`views/prefecture_delete.ejs`）を描画して返す．
 POST /prefecture/sakuzyo/:number | URLパラメータ `number` | `splice` を用いて配列から該当する要素を削除し，`/prefecture` へリダイレクトする．
